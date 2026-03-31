@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Stopwatch</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+}
+
+/* Glass Card */
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    width: 320px;
+}
+
+/* Title */
+h1 {
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* Time Display */
+#time {
+    font-size: 45px;
+    margin: 20px 0;
+    text-shadow: 0 0 10px #fff;
+}
+
+/* Buttons */
+.buttons button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Button Colors */
+.start { background: #00ff9f; }
+.pause { background: #ffc107; }
+.reset { background: #ff4d4d; }
+.lap { background: #00c3ff; }
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px white;
+}
+
+/* Lap List */
+ul {
+    list-style: none;
+    margin-top: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+li {
+    background: rgba(255,255,255,0.2);
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⏱ Stopwatch</h1>
+
+    <div id="time">00:00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">Start</button>
+        <button class="pause" onclick="pause()">Pause</button>
+        <button class="reset" onclick="reset()">Reset</button>
+        <button class="lap" onclick="lap()">Lap</button>
+    </div>
+
+    <ul id="laps"></ul>
+</div>
+
+<script>
+let ms = 0, sec = 0, min = 0, hr = 0;
+let timer = null;
+
+function update() {
+    document.getElementById("time").innerText =
+        (hr<10?"0"+hr:hr)+":"+
+        (min<10?"0"+min:min)+":"+
+        (sec<10?"0"+sec:sec)+":"+
+        (ms<10?"0"+ms:ms);
+}
+
+function start() {
+    if (timer) return;
+
+    timer = setInterval(() => {
+        ms++;
+
+        if (ms == 100) { ms = 0; sec++; }
+        if (sec == 60) { sec = 0; min++; }
+        if (min == 60) { min = 0; hr++; }
+
+        update();
+    }, 10);
+}
+
+function pause() {
+    clearInterval(timer);
+    timer = null;
+}
+
+function reset() {
+    pause();
+    ms = sec = min = hr = 0;
+    update();
+    document.getElementById("laps").innerHTML = "";
+}
+
+function lap() {
+    let li = document.createElement("li");
+    li.innerText = document.getElementById("time").innerText;
+    document.getElementById("laps").appendChild(li);
+}
+</script>
+
+</body>
+</html>
